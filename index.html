@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For O — Anti Blok Mission 💌</title>
+  <meta name="description" content="Kayfiyatni ko‘taradigan kichkina yarashuv sahifasi." />
+  <style>
+    :root{
+      --bg1:#12061d;
+      --bg2:#3b0a3d;
+      --card:rgba(255,255,255,.12);
+      --card2:rgba(255,255,255,.08);
+      --text:#fff7fb;
+      --muted:rgba(255,255,255,.72);
+      --line:rgba(255,255,255,.18);
+      --pink:#ff4fa3;
+      --rose:#ff7aa8;
+      --gold:#ffd36e;
+      --green:#49e7a8;
+      --red:#ff5f7a;
+      --shadow: 0 25px 80px rgba(0,0,0,.35);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,79,163,.42), transparent 34%),
+        radial-gradient(circle at 90% 5%, rgba(255,211,110,.28), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(73,231,168,.20), transparent 38%),
+        linear-gradient(135deg,var(--bg1),var(--bg2) 55%,#12061d);
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size:46px 46px;
+      pointer-events:none;
+      mask-image:linear-gradient(to bottom, black, transparent 80%);
+    }
+    .float{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .float span{
+      position:absolute;
+      font-size:clamp(20px,3vw,42px);
+      opacity:.45;
+      filter:drop-shadow(0 10px 20px rgba(0,0,0,.25));
+      animation: drift 14s ease-in-out infinite;
+    }
+    .float span:nth-child(1){left:7%;top:12%;animation-delay:-2s}
+    .float span:nth-child(2){left:84%;top:16%;animation-delay:-6s}
+    .float span:nth-child(3){left:12%;top:72%;animation-delay:-8s}
+    .float span:nth-child(4){left:80%;top:78%;animation-delay:-1s}
+    .float span:nth-child(5){left:48%;top:8%;animation-delay:-4s}
+    @keyframes drift{
+      0%,100%{transform:translateY(0) rotate(-8deg)}
+      50%{transform:translateY(-26px) rotate(10deg)}
+    }
+    .wrap{
+      position:relative;
+      z-index:1;
+      width:min(1120px, calc(100% - 28px));
+      margin:0 auto;
+      padding:28px 0 48px;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:38px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:46px;height:46px;border-radius:16px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      box-shadow:0 18px 50px rgba(255,79,163,.28);
+    }
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+      padding:10px 14px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:28px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+    }
+    .card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.075));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+    .heroText{
+      padding:34px;
+    }
+    h1{
+      margin:0 0 14px;
+      font-size:clamp(38px,7vw,78px);
+      line-height:.93;
+      letter-spacing:-3px;
+    }
+    .grad{
+      background:linear-gradient(90deg,#fff,var(--gold),var(--rose));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .lead{
+      margin:0 0 22px;
+      color:var(--muted);
+      font-size:clamp(16px,2vw,20px);
+      line-height:1.55;
+    }
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      border:0;
+      border-radius:18px;
+      padding:14px 18px;
+      font-weight:900;
+      cursor:pointer;
+      color:#1b071b;
+      background:linear-gradient(135deg,var(--gold),var(--rose));
+      box-shadow:0 18px 35px rgba(255,122,168,.26);
+      transition:.2s transform,.2s filter;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+    }
+    .btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+    .btn.secondary{
+      color:var(--text);
+      background:rgba(255,255,255,.11);
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+    .phone{
+      padding:18px;
+      border-radius:34px;
+      background:rgba(0,0,0,.24);
+      border:1px solid rgba(255,255,255,.16);
+      transform:rotate(1deg);
+    }
+    .chatTop{
+      display:flex;align-items:center;gap:12px;
+      padding:14px 14px 8px;
+    }
+    .avatar{
+      width:42px;height:42px;border-radius:50%;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,#ff4fa3,#ffd36e);
+      font-weight:900;
+    }
+    .chatName{font-weight:900}
+    .online{font-size:13px;color:var(--green)}
+    .bubble{
+      width:max-content;
+      max-width:88%;
+      margin:12px;
+      padding:13px 15px;
+      border-radius:19px;
+      color:#201020;
+      background:#fff;
+      box-shadow:0 12px 28px rgba(0,0,0,.18);
+      line-height:1.35;
+      font-weight:700;
+    }
+    .bubble.me{
+      margin-left:auto;
+      background:linear-gradient(135deg,#ffecf5,#ffd36e);
+    }
+    .typing{
+      display:flex;
+      gap:5px;
+      padding:12px 14px 18px;
+      margin-left:12px;
+    }
+    .typing i{
+      width:8px;height:8px;border-radius:50%;
+      background:rgba(255,255,255,.72);
+      animation:bounce 1s infinite ease-in-out;
+    }
+    .typing i:nth-child(2){animation-delay:.15s}
+    .typing i:nth-child(3){animation-delay:.3s}
+    @keyframes bounce{
+      0%,100%{transform:translateY(0);opacity:.4}
+      50%{transform:translateY(-6px);opacity:1}
+    }
+    .formCard{
+      padding:26px;
+      margin-top:28px;
+    }
+    .sectionTitle{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    h2{
+      margin:0;
+      font-size:clamp(26px,4vw,44px);
+      letter-spacing:-1.4px;
+    }
+    .small{color:var(--muted);font-size:14px}
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .heroText{padding:24px}
+      .formCard{padding:18px}
+    }
+    label{
+      display:block;
+      font-weight:900;
+      margin:0 0 8px;
+    }
+    .field{
+      padding:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      border-radius:22px;
+    }
+    input, select, textarea{
+      width:100%;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(10,5,14,.45);
+      color:var(--text);
+      border-radius:16px;
+      padding:13px 14px;
+      outline:none;
+      font:inherit;
+    }
+    textarea{min-height:110px;resize:vertical}
+    option{color:#180818;background:#fff}
+    .rangeRow{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    input[type=range]{accent-color:var(--pink)}
+    .score{
+      min-width:54px;
+      text-align:center;
+      font-weight:1000;
+      color:#1b071b;
+      background:linear-gradient(135deg,var(--gold),var(--rose));
+      border-radius:14px;
+      padding:10px;
+    }
+    .checks{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
+    }
+    @media (max-width:600px){.checks{grid-template-columns:1fr}}
+    .check{
+      display:flex;gap:10px;align-items:flex-start;
+      border:1px solid var(--line);
+      padding:12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.06);
+      font-weight:800;
+      color:var(--muted);
+    }
+    .check input{width:auto;margin-top:3px}
+    .full{grid-column:1/-1}
+    .submitRow{
+      display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .status{
+      color:var(--muted);
+      font-weight:800;
+      min-height:24px;
+    }
+    .notice{
+      margin-top:22px;
+      padding:16px;
+      border-radius:22px;
+      border:1px solid rgba(255,211,110,.32);
+      background:rgba(255,211,110,.09);
+      color:rgba(255,255,255,.82);
+      line-height:1.55;
+    }
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      padding:28px 0 10px;
+    }
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:10;
+      overflow:hidden;
+    }
+    .piece{
+      position:absolute;
+      top:-20px;
+      animation:fall 1.8s linear forwards;
+    }
+    @keyframes fall{
+      to{transform:translateY(110vh) rotate(720deg);opacity:.2}
+    }
+    .hiddenTrap{
+      position:absolute;
+      left:-9999px;
+      opacity:0;
+      height:0;
+      width:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="float" aria-hidden="true">
+    <span>💌</span><span>🌸</span><span>😂</span><span>🫶</span><span>✨</span>
+  </div>
+
+  <main class="wrap">
+    <nav class="nav">
+      <div class="brand"><div class="logo">💘</div><div>For O<br><span class="small">Anti Blok Mission</span></div></div>
+      <div class="pill">Majburlash yo‘q. Faqat kayfiyat + samimiyat.</div>
+    </nav>
+
+    <section class="hero">
+      <div class="card heroText">
+        <h1>Blok devorini <span class="grad">kulgi bilan</span> yumshatamiz.</h1>
+        <p class="lead">
+          Bu sahifa urushni kattalashtirish uchun emas. Bu kichkina “meni eshitib ko‘r, kulib qo‘y, keyin xohlasang javob ber” degan samimiy mission.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#form">Javob berish 💌</a>
+          <a class="btn secondary" href="#form">Seshanba masalasini hal qilish 😂</a>
+        </div>
+      </div>
+
+      <div class="phone card">
+        <div class="chatTop">
+          <div class="avatar">O</div>
+          <div>
+            <div class="chatName">O bilan tinchlik muzokarasi</div>
+            <div class="online">online bo‘lsa yaxshi edi...</div>
+          </div>
+        </div>
+        <div class="bubble">Kecha biroz drama bo‘lib ketdi shekilli 😅</div>
+        <div class="bubble me">Men aybimni aniq bilmay qoldim, lekin kayfiyatingni ko‘tarish bo‘yicha harakat bor 🫡</div>
+        <div class="bubble">Blokni beton qilmasdan, gipsokarton qilib qo‘ysak bo‘ladimi? 😂</div>
+        <div class="typing"><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section id="form" class="card formCard">
+      <div class="sectionTitle">
+        <div>
+          <h2>Mini anketa</h2>
+          <div class="small">Javoblar Telegramga boradi. Xohlasang hazil bilan, xohlasang jiddiy yoz.</div>
+        </div>
+        <div class="pill">2 daqiqa</div>
+      </div>
+
+      <form id="loveForm">
+        <input class="hiddenTrap" name="website" autocomplete="off" tabindex="-1" />
+
+        <div class="grid">
+          <div class="field">
+            <label>Isming yoki laqabing</label>
+            <input name="name" placeholder="Masalan: O, malika, blok qirolichasi..." required />
+          </div>
+
+          <div class="field">
+            <label>Hozirgi kayfiyat</label>
+            <select name="mood" required>
+              <option value="">Tanla</option>
+              <option>😄 Hozir kayfiyatim joyida</option>
+              <option>🙂 Endi sekin yumshayapman</option>
+              <option>😐 Hali o‘ylab ko‘raman</option>
+              <option>🙄 Biroz ego mode yoqilgan</option>
+              <option>😤 Hali jahlim bor</option>
+              <option>😂 Bu saytni ko‘rib kuldim</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label>Kayfiyat balli: <span id="moodEmoji">🙂</span></label>
+            <div class="rangeRow">
+              <input name="moodLevel" id="moodLevel" type="range" min="0" max="10" value="5" />
+              <div class="score" id="moodScore">5/10</div>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>Kecha nima bo‘ldi deb o‘ylaysan?</label>
+            <textarea name="whatHappened" placeholder="Qisqa yozsang ham bo‘ladi. Uzun yozsang ham o‘qiyman."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Blok statusi</label>
+            <select name="blockStatus">
+              <option>Blok hali turibdi</option>
+              <option>Blokni ko‘rib chiqamiz</option>
+              <option>Blok vaqtincha muzlatilgan</option>
+              <option>Blokdan chiqish ehtimoli bor</option>
+              <option>Blok? Qaysi blok? 😂</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Ego verdict</label>
+            <select name="egoVerdict">
+              <option>Bugun ego dam oladi</option>
+              <option>Ego bor, lekin yurak ham bor</option>
+              <option>Bir oz erkalik bo‘ldi</option>
+              <option>Men ham o‘ylab ko‘raman</option>
+              <option>Gaplashsak hal bo‘ladi</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Seshanba ko‘rishamizmi?</label>
+            <select name="tuesday">
+              <option>Ha, ko‘rishamiz</option>
+              <option>Balki</option>
+              <option>Avval gaplashamiz</option>
+              <option>Hali bilmayman</option>
+              <option>Yo‘q, lekin sababini aytaman</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Nechida ko‘rishamiz?</label>
+            <input name="meetingTime" placeholder="Masalan: 14:00, darsdan keyin, kechroq..." />
+          </div>
+
+          <div class="field">
+            <label>Darsga kirasanmi?</label>
+            <select name="classStatus">
+              <option>Ha, kiraman</option>
+              <option>Yo‘q, kirmayman</option>
+              <option>Hali aniq emas</option>
+              <option>Kayfiyatimga bog‘liq</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Yarashish ehtimoli</label>
+            <div class="rangeRow">
+              <input name="peacePercent" id="peacePercent" type="range" min="0" max="100" value="60" />
+              <div class="score" id="peaceScore">60%</div>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>Jarima variantlari</label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" name="fines" value="Shokolad"> Shokolad 🍫</label>
+              <label class="check"><input type="checkbox" name="fines" value="Muzqaymoq"> Muzqaymoq 🍦</label>
+              <label class="check"><input type="checkbox" name="fines" value="Samimiy uzr"> Samimiy uzr 🙏</label>
+              <label class="check"><input type="checkbox" name="fines" value="5 daqiqa gap bo‘lmasdan eshitish"> 5 daqiqa gap bo‘lmasdan eshitish 🤐</label>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>Oxirgi gap</label>
+            <textarea name="finalMessage" placeholder="Xohlagan narsangni yoz. Hazil, shart, savol, yoki oddiy 'mayli gaplashamiz' ham bo‘ladi."></textarea>
+          </div>
+        </div>
+
+        <div class="notice">
+          Eslatma: bu yerda hech kim majburlanmaydi. Javob berish ham, bermaslik ham o‘zingning haqqing. Maqsad — kayfiyatni ko‘tarish va gapni chiroyli hal qilish.
+        </div>
+
+        <div class="submitRow">
+          <button class="btn" type="submit" id="submitBtn">Telegramga yuborish 💌</button>
+          <div class="status" id="status"></div>
+        </div>
+      </form>
+    </section>
+
+    <div class="footer">Made with kulgi, sabr va ozgina yurak 🫶</div>
+  </main>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const moodLevel = document.getElementById('moodLevel');
+    const moodScore = document.getElementById('moodScore');
+    const moodEmoji = document.getElementById('moodEmoji');
+    const peacePercent = document.getElementById('peacePercent');
+    const peaceScore = document.getElementById('peaceScore');
+    const form = document.getElementById('loveForm');
+    const statusEl = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function updateMood(){
+      const v = Number(moodLevel.value);
+      moodScore.textContent = v + '/10';
+      moodEmoji.textContent = v <= 2 ? '😤' : v <= 4 ? '😐' : v <= 6 ? '🙂' : v <= 8 ? '😄' : '🥰';
+    }
+    function updatePeace(){
+      peaceScore.textContent = peacePercent.value + '%';
+    }
+    moodLevel.addEventListener('input', updateMood);
+    peacePercent.addEventListener('input', updatePeace);
+    updateMood(); updatePeace();
+
+    function confetti(){
+      const box = document.getElementById('confetti');
+      const emojis = ['💌','🌸','✨','😂','🫶','💘','🍫','🍦'];
+      for(let i=0;i<70;i++){
+        const p=document.createElement('div');
+        p.className='piece';
+        p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        p.style.left=Math.random()*100+'vw';
+        p.style.fontSize=(18+Math.random()*22)+'px';
+        p.style.animationDelay=(Math.random()*.25)+'s';
+        p.style.animationDuration=(1.3+Math.random()*1.2)+'s';
+        box.appendChild(p);
+        setTimeout(()=>p.remove(),2600);
+      }
+    }
+
+    function collectForm(){
+      const fd = new FormData(form);
+      const fines = fd.getAll('fines');
+      const obj = {};
+      for (const [k,v] of fd.entries()) {
+        if (k !== 'fines') obj[k] = v;
+      }
+      obj.fines = fines;
+      return obj;
+    }
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      statusEl.textContent = 'Yuborilyapti...';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Yuborilyapti...';
+
+      try{
+        const r = await fetch('/api/submit', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(collectForm())
+        });
+        const data = await r.json().catch(()=>({}));
+        if(data.ok){
+          statusEl.textContent = 'Yuborildi. Endi tinchlik muzokarasi boshlansin 😂';
+          submitBtn.textContent = 'Yuborildi ✅';
+          confetti();
+          form.reset();
+          moodLevel.value = 5;
+          peacePercent.value = 60;
+          updateMood(); updatePeace();
+        }else{
+          statusEl.textContent = 'Xato: ' + (data.error || data.telegramError || 'noma’lum xato');
+          submitBtn.textContent = 'Qayta yuborish';
+        }
+      }catch(err){
+        statusEl.textContent = 'Internet yoki server xatosi: ' + err.message;
+        submitBtn.textContent = 'Qayta yuborish';
+      }finally{
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
